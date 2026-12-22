@@ -41,6 +41,9 @@ Notes:
   carries the latest version as well.
 - At start-up it logs `Failed to add custom font "/opt/resources/fonts/..."`.
   This is harmless (it happens on Ubuntu too); system fonts are used instead.
+- The launcher sets `WEBKIT_DISABLE_DMABUF_RENDERER=1`, because otherwise
+  the login dialog can stay black. Set the variable yourself to override it,
+  e.g. `WEBKIT_DISABLE_DMABUF_RENDERER=0 AnycubicSlicerNext`.
 - Logs are in `~/.config/AnycubicSlicerNext/log/`.
 
 ## Automatic updates

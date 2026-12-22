@@ -23,9 +23,9 @@ User documentation is in [README.md](README.md).
 
 ## EAPI
 
-- Stays on `EAPI=8` until `xdg`, `xdg-utils`, `unpacker` and `wrapper`
-  support 9; check with
-  `grep @SUPPORTED_EAPIS /var/db/repos/gentoo/eclass/{xdg,xdg-utils,unpacker,wrapper}.eclass`.
+- Stays on `EAPI=8` until `xdg`, `xdg-utils` and `unpacker` support 9;
+  check with
+  `grep @SUPPORTED_EAPIS /var/db/repos/gentoo/eclass/{xdg,xdg-utils,unpacker}.eclass`.
 
 ## Layout
 
@@ -36,6 +36,16 @@ User documentation is in [README.md](README.md).
 - The "Failed to add custom font /opt/resources/fonts/..." warning is
   harmless: the font path is computed as `<bin>/../../resources`, which is
   wrong on Ubuntu too, and the app falls back to system fonts.
+
+## Wrapper
+
+- `/usr/bin/AnycubicSlicerNext` is a shell script written in `src_install`
+  (not `make_wrapper`), because it has to set an environment variable.
+- It sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless the user already set it:
+  with WebKitGTK's DMA-BUF renderer the login dialog stays black (seen on
+  Intel HD 620, Mesa 26, KDE Wayland). The main window rendered either way.
+  If another WebKit rendering problem comes up, try
+  `WEBKIT_DISABLE_COMPOSITING_MODE=1` and `GDK_BACKEND=x11` next.
 
 ## Testing
 

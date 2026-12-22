@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit desktop unpacker wrapper xdg
+inherit desktop unpacker xdg
 
 # Anycubic publishes the .deb with a build timestamp in its file name.
 # Both values are kept in sync by scripts/update-anycubic-slicer-next.sh.
@@ -80,7 +80,15 @@ src_install() {
 	insinto /usr/share
 	doins -r usr/share/${MY_PN}
 
-	make_wrapper ${MY_PN} ${dest}/bin/${MY_PN}
+	# WebKitGTK's DMA-BUF renderer leaves the login dialog black (seen on
+	# Intel/Mesa under Wayland). Users can override it from the environment.
+	cat > "${T}/${MY_PN}" <<-EOF || die
+		#!/bin/sh
+		: "\${WEBKIT_DISABLE_DMABUF_RENDERER:=1}"
+		export WEBKIT_DISABLE_DMABUF_RENDERER
+		exec ${EPREFIX}${dest}/bin/${MY_PN} "\$@"
+	EOF
+	dobin "${T}/${MY_PN}"
 	dosym ${MY_PN} /usr/bin/${PN}
 
 	local images=usr/share/${MY_PN}/resources/images size
