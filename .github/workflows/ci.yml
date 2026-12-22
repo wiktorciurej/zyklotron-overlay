@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  pkgcheck:
+    name: pkgcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pkgcore/pkgcheck-action@v1
+
+  smoke-test:
+    name: Fetch and install ebuilds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run src_install in a Gentoo container
+        run: |
+          docker create -v /var/db/repos/gentoo --name portage docker.io/gentoo/portage:latest /bin/true
+          docker run --rm --volumes-from portage -v "$PWD:/overlay:ro" \
+            docker.io/gentoo/stage3:latest bash /overlay/scripts/smoke-test.sh /overlay
