@@ -1,7 +1,7 @@
 # zyklotron-overlay
 
-[![CI](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/ci.yml/badge.svg)](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/ci.yml)
-[![Update Anycubic Slicer Next](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml/badge.svg)](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml)
+[![CI](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/ci.yml)
+[![Update Anycubic Slicer Next](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml/badge.svg?branch=master)](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml)
 
 A personal [Gentoo](https://www.gentoo.org/) ebuild repository with packages
 that are not in the main tree.
@@ -93,5 +93,5 @@ podman run --rm -v /var/db/repos/gentoo:/var/db/repos/gentoo:ro -v "$PWD:/overla
 ## License
 
 Ebuilds and scripts are distributed under the terms of the
-[GNU General Public License v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+[GNU General Public License v2](LICENSE).
 The packaged software keeps its own licenses.
