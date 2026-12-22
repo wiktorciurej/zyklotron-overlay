@@ -1,6 +1,6 @@
 # media-gfx/anycubic-slicer-next
 
-[![Update Anycubic Slicer Next](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml/badge.svg?branch=master)](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml)
+[![Update packages](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml/badge.svg?branch=master)](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml)
 
 [Anycubic Slicer Next](https://wiki.anycubic.com/en/software-and-app/anycubic-slicer-next-linux),
 Anycubic's OrcaSlicer-based slicer for their FDM printers, repackaged from the
@@ -48,24 +48,13 @@ Notes:
 
 ## Automatic updates
 
-[`update.yml`](../../.github/workflows/update.yml) runs every day and calls
-[`scripts/update-anycubic-slicer-next.sh`](../../scripts/update-anycubic-slicer-next.sh),
-which:
-
-1. reads the `Packages` index of Anycubic's APT repository,
-2. compares the version and build timestamp with the ebuild in the overlay,
-3. downloads the new `.deb`, checks it against the SHA512 from the index and
-   writes the new ebuild and `Manifest`
-   (a rebuild with the same version becomes a `-rN` bump),
-4. runs `pkgcheck` and a fetch-and-install test in a `gentoo/stage3`
-   container,
-5. commits and pushes to `master`.
-
-You can also run it by hand from the *Actions* tab (*Run workflow*) or
-locally, from the repository root:
-
-```sh
-./scripts/update-anycubic-slicer-next.sh
-```
+The overlay's [update workflow](../../README.md#automatic-updates) checks
+Anycubic's APT repository every day. A new version, or a new build of the
+same version (the `.deb` file name carries a build timestamp, kept in
+`MY_BUILD`), is committed after `pkgcheck` and an install test pass. A new
+build of the same version becomes a `-rN` revision. If the `.deb` changes
+its dependencies, the workflow opens an issue instead, and the update waits
+for a review. Anycubic keeps only the latest build in its pool, so the
+overlay only carries one version.
 
 Maintenance notes for whoever changes the package are in [AGENTS.md](AGENTS.md).

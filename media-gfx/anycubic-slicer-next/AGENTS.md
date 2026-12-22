@@ -15,11 +15,14 @@ User documentation is in [README.md](README.md).
 
 ## Updates
 
-- `.github/workflows/update.yml` runs `scripts/update-anycubic-slicer-next.sh`
-  daily and pushes the bump. The script copies the latest ebuild for the next
-  version and only rewrites `MY_BUILD`, so changes to how the package is
-  built belong in the latest ebuild: revbump it (`-rN`) when the installed
-  files change.
+- `scripts/update.py` bumps it daily (configuration in
+  `scripts/update.toml`, `keep = 1`). It copies the latest ebuild for the
+  next version and only rewrites `MY_BUILD`, so changes to how the package
+  is built belong in the latest ebuild: revbump it (`-rN`) when the
+  installed files change.
+- When the `.deb` changes `Depends` or `Recommends`, the workflow opens an
+  issue instead of bumping. Check the ebuild's `RDEPEND`, then copy the new
+  values into the package's `reviewed` table in `scripts/update.toml`.
 
 ## EAPI
 

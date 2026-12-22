@@ -18,11 +18,17 @@ ebuild.
 
 ## Updates
 
-- No automatic update workflow yet. To bump, copy the latest ebuild to the
-  new version, run `pkgdev manifest` (or write the `DIST` line by hand after
-  checking the SHA256) and diff the new `.deb` against the previous one:
-  the control file (`Depends`/`Recommends`), `postinst`/`postrm`, the file
-  list and the ELF `NEEDED` entries (`readelf -d`).
+- `scripts/update.py` bumps it daily (configuration in
+  `scripts/update.toml`, `keep = 2`). It copies the latest ebuild to the new
+  version, checks the `.deb` against the SHA256 in the index and writes the
+  Manifest. Changes to how the package is built belong in the latest ebuild.
+- It stops, and the workflow opens an issue, only when `Depends` or
+  `Recommends` change. It does not see changes to `postinst`/`postrm`, the
+  file list, the ELF `NEEDED` entries (`readelf -d`) or the paths in
+  `app.asar` (see below). Check those when a release says something about
+  Linux packaging, or when an issue about a dependency change comes in.
+  After the review, copy the new values into the package's `reviewed` table
+  in `scripts/update.toml`.
 
 ## EAPI
 

@@ -1,0 +1,46 @@
+# Packages that scripts/update.py keeps up to date. One table per package,
+# named after its category and package name.
+#
+# Keys for source = "apt":
+#   repo           base URL of the APT repository
+#   suite          distribution name (dists/<suite>/)
+#   component      repository component (default "main")
+#   arch           Debian architecture (default "amd64")
+#   package        Debian package name
+#   distfile       distfile name as the ebuild's SRC_URI writes it after "->";
+#                  {PN}, {PV} and {P} are replaced (default "{P}.deb")
+#   filename-vars  ebuild variables taken from the pool file name: each value
+#                  is a regular expression with one group. A new value with
+#                  the same version makes a revision bump (-rN).
+#   keep           how many versions to keep in the overlay (default 1). Use 1
+#                  when upstream keeps only the latest file in its pool.
+#
+# [<category>.<package>.reviewed] holds the Depends and Recommends of the
+# .deb that the ebuild was last checked against. When a new version
+# changes them, the script does not bump the package; the workflow opens an
+# issue instead. After reviewing the ebuild, copy the new values here.
+
+[media-gfx.anycubic-slicer-next]
+source = "apt"
+repo = "https://cdn-universe-slicer.anycubic.com/prod"
+suite = "noble"
+package = "anycubicslicernext"
+distfile = "{P}.deb"
+filename-vars = { MY_BUILD = '_linux-v[^-]+-([0-9]+)\.deb$' }
+keep = 1
+
+[media-gfx.anycubic-slicer-next.reviewed]
+depends = "libglu1-mesa (>= 9.0.2), zlib1g, libdbus-1-3 (>= 1.14.10), libgtk-3-bin (>= 3.24.41), libwayland-bin (>= 1.22), libsoup-2.4-1 (>= 2.74.3), libwebkit2gtk-4.1-0 (>= 2.48.0), libgstreamer-ocaml (>= 0.3.1), gstreamer1.0-libav"
+recommends = ""
+
+[app-misc.claude-desktop-bin]
+source = "apt"
+repo = "https://downloads.claude.ai/claude-desktop/apt/stable"
+suite = "stable"
+package = "claude-desktop"
+distfile = "{P}-amd64.deb"
+keep = 2
+
+[app-misc.claude-desktop-bin.reviewed]
+depends = "libgtk-3-0, libnotify4, libnss3, xdg-utils, libatspi2.0-0, libdrm2, libgbm1, libxcb-dri3-0, libsecret-1-0, kde-cli-tools | kde-runtime | trash-cli | libglib2.0-bin | gvfs, libc6 (>= 2.34), libxtst6, libuuid1, libpipewire-0.3-0, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-gnome | xdg-desktop-portal-kde"
+recommends = "libasound2t64 | libasound2 | pulseaudio, libayatana-appindicator3-1 | libappindicator3-1, ca-certificates, gnome-keyring | plasma-workspace, bubblewrap, socat, openssh-client, qemu-system-x86, ovmf, virtiofsd"

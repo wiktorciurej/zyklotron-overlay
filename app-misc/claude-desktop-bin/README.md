@@ -1,5 +1,7 @@
 # app-misc/claude-desktop-bin
 
+[![Update packages](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml/badge.svg?branch=master)](https://github.com/wiktorciurej/zyklotron-overlay/actions/workflows/update.yml)
+
 [Claude Desktop](https://code.claude.com/docs/en/desktop-linux), Anthropic's
 desktop app with Chat, Cowork and Claude Code, repackaged from the official
 `.deb` in Anthropic's APT repository. Anthropic supports the Linux app (beta)
@@ -138,5 +140,14 @@ not install this file. Claude Code's own managed settings stay in
   reboot so that the module loads from `modules-load.d`.
 - **Running as root without --no-sandbox is not supported**: start the app
   as a normal user.
+
+## Automatic updates
+
+The overlay's [update workflow](../../README.md#automatic-updates) checks
+Anthropic's APT repository every day and commits a new version after
+`pkgcheck` and an install test pass. The overlay keeps the two newest
+versions, so you can go back one if a release misbehaves. If a new `.deb`
+changes its dependencies, the workflow opens an issue instead, and the
+update waits for a review.
 
 Maintenance notes for whoever changes the package are in [AGENTS.md](AGENTS.md).

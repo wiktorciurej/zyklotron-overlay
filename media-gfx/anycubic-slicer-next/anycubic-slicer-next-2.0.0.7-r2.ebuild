@@ -6,7 +6,7 @@ EAPI=8
 inherit desktop unpacker xdg
 
 # Anycubic publishes the .deb with a build timestamp in its file name.
-# Both values are kept in sync by scripts/update-anycubic-slicer-next.sh.
+# Both values are kept in sync by scripts/update.py (see scripts/update.toml).
 MY_BUILD="20261126040754"
 MY_PN="AnycubicSlicerNext"
 

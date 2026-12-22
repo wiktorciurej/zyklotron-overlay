@@ -51,6 +51,19 @@ for the whole repository.
 - Thin manifests (`metadata/layout.conf`): `Manifest` only has `DIST`
   lines, with BLAKE2B and SHA512.
 
+## Automatic updates
+
+- Packages that follow upstream automatically have a table in
+  `scripts/update.toml`; `scripts/update.py` and
+  `.github/workflows/update.yml` handle all of them. Add a package there
+  instead of writing a new update script or workflow. A new kind of
+  upstream source is a new function in `update.py`.
+- The script copies the newest ebuild, so a change to such a package goes
+  into its newest ebuild.
+- `reviewed` in `update.toml` holds the `.deb` dependencies the ebuild was
+  checked against. Update it only after checking the ebuild's dependencies
+  against the new `.deb`.
+
 ## Validate before committing
 
 ```sh
