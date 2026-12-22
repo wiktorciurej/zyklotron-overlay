@@ -18,8 +18,11 @@ HOMEPAGE="
 SRC_URI="https://cdn-universe-slicer.anycubic.com/prod/pool/main/a/anycubicslicernext/${MY_PN}_linux-v${PV}-${MY_BUILD}.deb -> ${P}.deb"
 S="${WORKDIR}"
 
-# The slicer itself is AGPL-3, the bundled cloud/MQTT libraries are not.
-LICENSE="AGPL-3 all-rights-reserved"
+# The slicer is AGPL-3 (usr/LICENSE.txt in the .deb). The bundled cloud,
+# MQTT, SSDP and encryption libraries in usr/lib come with no license
+# and no public source, hence all-rights-reserved. MIT covers the
+# JavaScript libraries in the web resources (swiper, dom7, ssr-window).
+LICENSE="AGPL-3 all-rights-reserved MIT"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror strip"

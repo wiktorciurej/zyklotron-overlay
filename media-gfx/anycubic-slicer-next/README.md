@@ -35,8 +35,10 @@ Everything else comes from Gentoo packages, most notably
 Notes:
 
 - `amd64` only, because upstream only ships amd64.
-- The license is AGPL-3 for the slicer plus `all-rights-reserved` for the
-  bundled closed Anycubic libraries, so the package is `RESTRICT="bindist mirror"`.
+- The license is AGPL-3 for the slicer, `all-rights-reserved` for the
+  bundled closed Anycubic libraries and MIT for the JavaScript libraries in
+  its web resources. Because of the closed libraries the package is
+  `RESTRICT="bindist mirror"`.
 - Anycubic keeps only the latest build on its CDN, so the overlay only
   carries the latest version as well.
 - At start-up it logs `Failed to add custom font "/opt/resources/fonts/..."`.
