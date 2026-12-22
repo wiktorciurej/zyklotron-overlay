@@ -15,8 +15,15 @@ HOMEPAGE="
 SRC_URI="https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/${MY_PN}/${MY_PN}_${PV}_amd64.deb -> ${P}-amd64.deb"
 S="${WORKDIR}"
 
-# Anthropic's own code is proprietary; the rest covers the bundled
-# Electron/Chromium runtime (LICENSES.chromium.html).
+# The .deb declares Anthropic's own code only as "Proprietary", with no
+# license text, hence all-rights-reserved (as dev-util/claude-code in
+# ::gentoo). Using the app also needs a Claude account, and the terms of
+# that account apply; they are accepted at sign-in:
+#   https://www.anthropic.com/legal/consumer-terms
+#   https://www.anthropic.com/legal/commercial-terms
+#   https://www.anthropic.com/legal/aup
+# The other licenses cover the bundled Electron/Chromium runtime
+# (LICENSES.chromium.html).
 LICENSE="all-rights-reserved Apache-2.0 BSD BSD-2 Boost-1.0 CC-BY-3.0 CC-BY-4.0
 	FTL IJG ISC LGPL-2 LGPL-2.1 MIT MPL-1.1 MPL-2.0 Ms-PL SSLeay Unicode-3.0
 	Unicode-DFS-2015 ZLIB"
