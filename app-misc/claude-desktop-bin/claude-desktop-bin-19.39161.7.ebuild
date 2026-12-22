@@ -154,9 +154,10 @@ pkg_postinst() {
 	if use cowork; then
 		elog "Cowork runs its tasks in a QEMU/KVM virtual machine. It needs:"
 		elog "  - hardware virtualization enabled in the firmware"
-		elog "  - read/write access to /dev/kvm and /dev/vhost-vsock; if they are not"
-		elog "    world-writable on your system, join the kvm group:"
+		elog "  - your user in the kvm group, for /dev/kvm and /dev/vhost-vsock:"
 		elog "      gpasswd -a <user> kvm   (then log out and back in)"
+		elog "    They can look world-writable after boot, but qemu's udev rule makes"
+		elog "    them 0660 root:kvm on the first device event, e.g. when a VM stops."
 		elog "  - the vhost_vsock module: it loads at boot from"
 		elog "    /usr/lib/modules-load.d/${MY_PN}.conf, or now with: modprobe vhost_vsock"
 		elog "The app checks this once at launch, so restart it after a change."

@@ -60,5 +60,13 @@ tool, e.g. Python; `grep` with long context fails on it):
   on KDE Plasma (Wayland), OpenRC, edk2-bin 202408_p1, qemu 10.2.3 and
   virtiofsd 1.13.2: the VM booted, the guest connected and the API was
   reachable.
+- That first test passed only because `/dev/kvm` and `/dev/vhost-vsock`
+  were still `0666` from udev's `50-udev-default.rules`. qemu's
+  `65-kvm.rules` makes them `0660 root:kvm` on the next device event
+  (`vhost_vsock` loading, or KVM's change uevent when a VM stops). After
+  quitting the app, the next start reported `kvm_permission_denied` and
+  deleted the VM bundle. Membership in `kvm` is required, as Anthropic's
+  docs say. Test Cowork across a restart of the app, not only the first
+  start.
 - If Claude Code runs inside Claude Desktop, restarting the app ends that
   session, so leave the restart to the end.

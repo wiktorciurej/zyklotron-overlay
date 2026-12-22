@@ -38,9 +38,13 @@ Cowork runs its tasks in a small QEMU/KVM virtual machine. Besides
 `USE=cowork` it needs:
 
 - hardware virtualization enabled in the firmware (BIOS/UEFI);
-- read/write access to `/dev/kvm` and `/dev/vhost-vsock`. If they are not
-  world-writable on your system, join the `kvm` group:
-  `gpasswd -a <user> kvm`, then log out and back in;
+- your user in the `kvm` group, for `/dev/kvm` and `/dev/vhost-vsock`:
+  `gpasswd -a <user> kvm`, then log out and back in. After boot the two
+  devices can be world-writable (`0666`, from udev's default rules), and
+  Cowork then works without the group. But qemu's `65-kvm.rules` sets them
+  to `0660 root:kvm` on the first event for the device: when `vhost_vsock`
+  is loaded, or when a VM stops (for example when you quit the app). From
+  then on Cowork reports `kvm_permission_denied`;
 - `CONFIG_KVM` (with `KVM_INTEL` or `KVM_AMD`) and `CONFIG_VHOST_VSOCK` in
   the kernel; the package loads `vhost_vsock` at boot.
 
@@ -125,6 +129,11 @@ not install this file. Claude Code's own managed settings stay in
   installed can make the app show this warning or fail to save the sign-in.
 - **Cowork says "Cowork requires QEMU"**: build with `USE=cowork` and check
   that `/usr/share/OVMF/OVMF_CODE.fd` resolves to a file.
+- **Cowork worked, and after a restart of the app it no longer does**: check
+  `ls -l /dev/kvm`. If it is `0660 root:kvm` and you are not in the `kvm`
+  group, join it and log in again. The log line is
+  `[VM] no longer supported (kvm_permission_denied)`. The app then also
+  deletes the downloaded VM image, which it downloads again later.
 - **Cowork says it needs `vhost_vsock`**: run `modprobe vhost_vsock`, or
   reboot so that the module loads from `modules-load.d`.
 - **Running as root without --no-sandbox is not supported**: start the app
