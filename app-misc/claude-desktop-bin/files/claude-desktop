@@ -1,0 +1,16 @@
+#!/bin/sh
+# Claude Desktop launcher (Gentoo, app-misc/claude-desktop-bin).
+# Extra command-line flags are read from
+# ${XDG_CONFIG_HOME:-~/.config}/claude-desktop-flags.conf:
+# whitespace-separated, '#' starts a comment.
+
+conf="${XDG_CONFIG_HOME:-${HOME}/.config}/claude-desktop-flags.conf"
+flags=
+if [ -r "${conf}" ]; then
+	flags=$(sed -e 's/#.*//' "${conf}")
+fi
+
+# Word splitting of ${flags} is intended; globbing is not.
+set -f
+# shellcheck disable=SC2086
+exec "@DEST@/claude-desktop" ${flags} "$@"

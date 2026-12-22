@@ -9,6 +9,7 @@ that are not in the main tree.
 
 | Package | Description | Updates |
 | --- | --- | --- |
+| [`app-misc/claude-desktop-bin`](app-misc/claude-desktop-bin) | Claude Desktop, Anthropic's app with Chat, Cowork and Claude Code, repackaged from the official `.deb` | manual |
 | [`media-gfx/anycubic-slicer-next`](media-gfx/anycubic-slicer-next) | Anycubic Slicer Next, Anycubic's OrcaSlicer-based slicer, repackaged from the official Ubuntu `.deb` | automatic, checked daily |
 
 Each package directory has a `README.md` with installation notes; follow

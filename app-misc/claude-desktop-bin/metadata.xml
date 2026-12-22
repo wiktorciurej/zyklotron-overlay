@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>wiktor.ciurej@gmail.com</email>
+		<name>Wiktor Ciurej</name>
+	</maintainer>
+	<longdescription>
+		Anthropic's Claude desktop app for Linux (beta), with Chat, Cowork
+		and Claude Code. This package repackages the official .deb from
+		Anthropic's APT repository into /opt. Unofficial packaging, not
+		affiliated with Anthropic.
+	</longdescription>
+	<use>
+		<flag name="cowork">Pull in <pkg>app-emulation/qemu</pkg>, UEFI firmware and <pkg>app-emulation/virtiofsd</pkg>, link the firmware to the paths the app looks for and load the vhost_vsock module at boot, so that Cowork can run its virtual machine</flag>
+		<flag name="gnome">Install the GNOME Shell search provider</flag>
+	</use>
+</pkgmetadata>
