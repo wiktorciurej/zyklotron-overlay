@@ -70,13 +70,14 @@ src_prepare() {
 src_install() {
 	local dest=/opt/${PN}
 
-	# Keep the upstream relative layout: the binary finds its resources in
-	# ../share/AnycubicSlicerNext/resources.
 	exeinto ${dest}/bin
 	doexe usr/bin/${MY_PN}
 	exeinto ${dest}/lib
 	doexe usr/lib/*.so
-	insinto ${dest}/share
+
+	# The binary looks for its resources in /usr/share/AnycubicSlicerNext,
+	# whatever directory it runs from.
+	insinto /usr/share
 	doins -r usr/share/${MY_PN}
 
 	make_wrapper ${MY_PN} ${dest}/bin/${MY_PN}
