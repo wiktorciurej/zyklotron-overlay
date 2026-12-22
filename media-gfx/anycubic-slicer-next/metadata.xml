@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>wiktor.ciurej@gmail.com</email>
+		<name>Wiktor Ciurej</name>
+	</maintainer>
+	<longdescription>
+		Anycubic Slicer Next is Anycubic's slicer for their FDM printers,
+		based on OrcaSlicer/BambuStudio. It adds Anycubic cloud and LAN
+		printing, ACE support and profiles for Kobra printers. This package
+		repackages the official Ubuntu 24.04 .deb into /opt.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">ANYCUBIC-3D/AnycubicSlicer</remote-id>
+	</upstream>
+</pkgmetadata>
